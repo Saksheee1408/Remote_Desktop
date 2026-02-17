@@ -1,0 +1,66 @@
+####################################################################################
+# Apache Guacamole – Windows-safe docker-compose (NO NGINX)
+# Stable, simple, recommended for learning & testing
+####################################################################################
+
+networks:
+  guacnetwork_compose:
+    driver: bridge
+
+services:
+  # guacd (protocol daemon)
+  guacd:
+    container_name: guacd_compose
+    image: guacamole/guacd:1.6.0
+    restart: always
+    networks:
+      - guacnetwork_compose
+    volumes:
+      - ./drive:/drive
+      - ./record:/record
+
+  # PostgreSQL database
+  postgres:
+    container_name: postgres_guacamole_compose
+    image: postgres:15.2-alpine
+    restart: always
+    networks:
+      - guacnetwork_compose
+    environment:
+      POSTGRES_DB: guacamole_db
+      POSTGRES_USER: guacamole_user
+      POSTGRES_PASSWORD: ChooseYourOwnPasswordHere1234
+      PGDATA: /var/lib/postgresql/data
+    volumes:
+      # ⚠️ IMPORTANT: NO :z or :Z (Windows-safe)
+      - ./init:/docker-entrypoint-initdb.d
+      - ./data:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U guacamole_user -d guacamole_db" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Guacamole web application
+  guacamole:
+    container_name: guacamole_compose
+    image: guacamole/guacamole:1.6.0
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+      guacd:
+        condition: service_started
+    networks:
+      - guacnetwork_compose
+    environment:
+      GUACD_HOSTNAME: guacd
+      POSTGRESQL_HOSTNAME: postgres
+      POSTGRESQL_DATABASE: guacamole_db
+      POSTGRESQL_USERNAME: guacamole_user
+      POSTGRESQL_PASSWORD: ChooseYourOwnPasswordHere1234
+      RECORDING_SEARCH_PATH: /record
+    volumes:
+      - ./record:/record
+    ports:
+      - "8080:8080"

@@ -1,0 +1,52 @@
+<div class="connection-container">
+    <div class="card">
+        <div class="card-header">
+            <h2>Remote Access</h2>
+            <p>Secure Connection Generator</p>
+        </div>
+
+        <form (ngSubmit)="onSubmit()" #connForm="ngForm">
+            <!-- Main Inputs -->
+            <div class="form-group">
+                <label for="ip">TARGET IP ADDRESS</label>
+                <div class="input-wrapper">
+                    <input type="text" id="ip" name="ip" [(ngModel)]="formData.ip" required placeholder="192.168.x.x"
+                        [disabled]="isLoading">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="username">USERNAME</label>
+                <div class="input-wrapper">
+                    <input type="text" id="username" name="username" [(ngModel)]="formData.username" required
+                        placeholder="Administrator" [disabled]="isLoading">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">PASSWORD</label>
+                <div class="input-wrapper">
+                    <input type="password" id="password" name="password" [(ngModel)]="formData.password" required
+                        placeholder="********" [disabled]="isLoading">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="domain">DOMAIN (OPTIONAL)</label>
+                <div class="input-wrapper">
+                    <input type="text" id="domain" name="domain" [(ngModel)]="formData.domain" placeholder="WORKGROUP"
+                        [disabled]="isLoading">
+                </div>
+            </div>
+
+            <div class="error-message" *ngIf="errorMessage">
+                {{ errorMessage }}
+            </div>
+
+            <button type="submit" [disabled]="!connForm.form.valid || isLoading" class="connect-btn">
+                <span *ngIf="!isLoading">Connect Now</span>
+                <span *ngIf="isLoading" class="spinner"></span>
+            </button>
+        </form>
+    </div>
+</div>

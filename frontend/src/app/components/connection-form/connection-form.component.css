@@ -1,0 +1,185 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Courier New', monospace;
+  /* Hacker style */
+  background-color: #000000;
+}
+
+/* Variables */
+.connection-container {
+  --bg-color: #000000;
+  --card-bg: #0a0a0a;
+  --text-primary: #00ff41;
+  /* Matrix Green */
+  --text-secondary: #008f11;
+  /* Darker/Dim UI Green */
+  --accent-color: #00ff41;
+  --accent-hover: #00cf33;
+  --input-bg: #000000;
+  --input-border: #003b00;
+  --error-color: #ef4444;
+
+  width: 100%;
+  height: 100vh;
+  /* Full viewport height */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  /* Prevent scrolling */
+}
+
+.card {
+  background-color: var(--card-bg);
+  padding: 1.5rem 2rem;
+  /* Reduced padding */
+  border-radius: 4px;
+  /* Sharper corners */
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.1);
+  /* Green glow */
+  width: 100%;
+  max-width: 380px;
+  /* Smaller width */
+  border: 1px solid var(--text-secondary);
+  backdrop-filter: blur(10px);
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  /* Reduced margin */
+}
+
+.card-header h2 {
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  /* Smaller title */
+  margin: 0;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 0 5px rgba(0, 255, 65, 0.5);
+}
+
+.card-header p {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+  /* Compact spacing */
+}
+
+.form-group label {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+input,
+select {
+  width: 100%;
+  background-color: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 2px;
+  padding: 0.5rem 0.75rem;
+  /* Compact padding */
+  color: var(--text-primary);
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  outline: none;
+  box-sizing: border-box;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 8px rgba(0, 255, 65, 0.2);
+}
+
+input::placeholder {
+  color: #003b00;
+  /* Very dark green for placeholder */
+}
+
+/* Icons (Optional: could hide for cleaner look or style green) */
+.icon {
+  display: none;
+  /* Removing icons for cleaner compact look or we can style them */
+}
+
+/* If keeping icons, we'd need to adjust input padding-right */
+
+.connect-btn {
+  width: 100%;
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--accent-color);
+  padding: 0.75rem;
+  border-radius: 2px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.connect-btn:hover:not(:disabled) {
+  background-color: var(--accent-color);
+  color: #000;
+  /* Black text on green background */
+  box-shadow: 0 0 15px rgba(0, 255, 65, 0.4);
+}
+
+.connect-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  border-color: var(--text-secondary);
+}
+
+.error-message {
+  color: #ff3333;
+  /* Bright red for errors */
+  font-size: 0.75rem;
+  margin-bottom: 0.5rem;
+  text-align: center;
+  border: 1px solid #ff3333;
+  padding: 0.25rem;
+  background: rgba(255, 51, 51, 0.1);
+  border-radius: 6px;
+}
+
+/* Spinner */
+.spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(0, 255, 65, 0.3);
+  border-radius: 50%;
+  border-top-color: var(--text-primary);
+  animation: spin 1s linear infinite;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
